@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell on Velor4 · Seller Registration</title><link rel="icon" href="icon-192.png">
+<style>
+:root{--b:#2874f0;--bd:#1a56db;--y:#ffe500;--bg:#f1f3f6;--t:#212121;--m:#878787;--l:#e0e0e0;--g:#388e3c;--r:#d32f2f;--o:#ff9f00}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Roboto,system-ui,Arial,sans-serif;background:var(--bg);color:var(--t)}
+a{color:var(--b);text-decoration:none}
+.hd{background:#fff;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;box-shadow:0 1px 3px #0002;position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:800;color:var(--b);font-style:italic;letter-spacing:.5px}.logo small{display:block;font-size:11px;font-weight:500;font-style:italic;color:#444;margin-top:-4px}
+.logo small b{color:var(--o)}
+.hd .r a{margin-left:18px;font-weight:500}
+.main{display:flex;max-width:1100px;margin:28px auto;min-height:560px;box-shadow:0 2px 6px #0002;border-radius:3px;overflow:hidden;background:#fff}
+.hero{flex:0 0 38%;background:linear-gradient(160deg,#2874f0,#1a47b8);color:#fff;padding:34px 30px;position:relative}
+.hero h1{font-size:26px;line-height:1.25;margin:0 0 10px}
+.hero p{color:#dbe7ff;margin:0 0 26px;font-size:15px}
+.hero ul{list-style:none;margin:0;padding:0}.hero li{display:flex;gap:12px;margin-bottom:20px;align-items:flex-start}
+.hero li i{flex:0 0 38px;height:38px;border-radius:50%;background:#ffffff22;display:grid;place-items:center;font-style:normal;font-size:18px}
+.hero li b{display:block;font-size:15px}.hero li span{color:#cfe0ff;font-size:13px}
+.hero .bt{position:absolute;left:30px;right:30px;bottom:24px;background:#ffffff1a;border-radius:6px;padding:12px;font-size:12.5px;color:#e6efff}
+.fm{flex:1;padding:26px 36px 30px}
+.steps{display:flex;margin-bottom:26px}
+.steps div{flex:1;text-align:center;position:relative;font-size:12px;color:var(--m)}
+.steps div:before{content:"";position:absolute;top:13px;left:-50%;right:50%;height:2px;background:var(--l)}
+.steps div:first-child:before{display:none}
+.steps i{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;margin:0 auto 4px;border-radius:50%;background:#fff;border:2px solid var(--l);font-style:normal;font-weight:600}
+.steps .on{color:var(--b);font-weight:600}.steps .on i{border-color:var(--b);background:var(--b);color:#fff}
+.steps .ok{color:var(--g)}.steps .ok i{border-color:var(--g);background:var(--g);color:#fff}
+.steps .ok:before,.steps .on:before{background:var(--g)}
+h2{font-size:20px;margin:0 0 4px;font-weight:500}.sub{color:var(--m);margin:0 0 18px}
+.fld{margin-bottom:18px;position:relative}
+.fld input,.fld textarea{width:100%;font:inherit;padding:18px 12px 6px;border:1px solid #c2c2c2;border-radius:2px;background:#fff;outline:0}
+.fld textarea{resize:vertical;min-height:64px}
+.fld label{position:absolute;left:12px;top:14px;color:var(--m);pointer-events:none;transition:.15s;background:transparent;font-size:14px}
+.fld input:focus,.fld textarea:focus{border-color:var(--b);box-shadow:inset 0 -1px 0 var(--b)}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{top:3px;font-size:11px;color:var(--b)}
+.fld.bad input,.fld.bad textarea{border-color:var(--r)}.fld.bad label{color:var(--r)!important}
+.fld .e{color:var(--r);font-size:12px;margin-top:3px;display:none}.fld.bad .e{display:block}
+.fld .h{color:var(--m);font-size:11.5px;margin-top:3px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.btn{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:2px;padding:13px 28px;background:var(--o);color:#fff;box-shadow:0 1px 2px #0003;text-transform:uppercase;letter-spacing:.3px}
+.btn.b{background:var(--b)}.btn.w{background:#fff;color:var(--b);border:1px solid var(--l);box-shadow:none}
+.btn:disabled{opacity:.55;cursor:default}
+.bar{display:flex;gap:12px;margin-top:8px;align-items:center}.bar .sp{flex:1}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid #c2c2c2;border-radius:2px;padding:12px;font:inherit;font-weight:500;cursor:pointer}
+.or{display:flex;align-items:center;gap:10px;color:var(--m);margin:16px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--l)}
+.er{color:var(--r);min-height:20px;margin:8px 0}
+.rv{border:1px solid var(--l);border-radius:3px;margin-bottom:14px}
+.rv h4{margin:0;padding:10px 14px;background:#f9fafb;border-bottom:1px solid var(--l);display:flex;justify-content:space-between;font-size:14px}
+.rv h4 a{font-weight:500;cursor:pointer}
+.rv dl{margin:0;padding:6px 14px;display:grid;grid-template-columns:150px 1fr;gap:6px 10px}.rv dt{color:var(--m)}.rv dd{margin:0;word-break:break-word}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0}.chk input{margin-top:3px}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:600;background:#eee}
+.pill.o{background:#fff3e0;color:#e65100}.pill.g{background:#e8f5e9;color:var(--g)}.pill.r{background:#ffebee;color:var(--r)}
+.st{text-align:center;padding:40px 10px}.st .ic{font-size:54px}
+.ft{max-width:1100px;margin:0 auto 30px;color:var(--m);font-size:12px;text-align:center}
+@media(max-width:820px){.main{flex-direction:column;margin:0;box-shadow:none}.hero{flex:none;padding:22px}.hero ul,.hero .bt{display:none}.hero p{margin:0}.fm{padding:20px 16px}.row{grid-template-columns:1fr}.hd{padding:0 14px}.rv dl{grid-template-columns:110px 1fr}}
+</style></head><body>
+<div class="hd"><a href="/" class="logo">VELOR4<small>Seller <b>Hub</b></small></a><div class="r"><a href="/">Back to store</a><a href="/seller.html">Seller login</a></div></div>
+<div class="main">
+  <div class="hero">
+    <h1>Sell online on Velor4</h1>
+    <p>Take your business online. Registration takes just a few minutes.</p>
+    <ul>
+      <li><i>📝</i><div><b>Easy registration</b><span>Just your business, pickup and bank details. Takes only a few minutes.</span></div></li>
+      <li><i>💰</i><div><b>Category-wise commission</b><span>A clear, simple rate for every category. No hidden charges.</span></div></li>
+      <li><i>🚚</i><div><b>Pickup from your address</b><span>Enter the address from which your parcels should be collected.</span></div></li>
+      <li><i>🏦</i><div><b>Direct bank payout</b><span>Payout is sent to your bank account 8 days after delivery.</span></div></li>
+    </ul>
+    <div class="bt">Once your application is approved, you can add products from the Seller Hub.</div>
+  </div>
+  <div class="fm" id="app">Loading…</div>
+</div>
+<div class="ft">© Velor4 · Seller registration</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const V=window.VELOR4,sb=supabase.createClient(V.SUPABASE_URL,V.SUPABASE_ANON_KEY);
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const D={};let step=1,USER=null;
+const STEPS=["Account","Business","Pickup","Bank","Review"];
+
+function stepper(n){return `<div class="steps">${STEPS.map((t,i)=>`<div class="${i+1<n?"ok":i+1==n?"on":""}"><i>${i+1<n?"✓":i+1}</i>${t}</div>`).join("")}</div>`}
+const fld=(id,label,o={})=>{const v=esc(D[id]||""),a=(o.attr||"");
+  return `<div class="fld" id="f_${id}">${o.ta?`<textarea id="${id}" placeholder=" " ${a}>${v}</textarea>`:`<input id="${id}" placeholder=" " value="${v}" ${a}>`}<label for="${id}">${label}</label><div class="e"></div>${o.hint?`<div class="h">${o.hint}</div>`:""}</div>`};
+function setErr(id,msg){const f=$("#f_"+id);f.classList.add("bad");f.querySelector(".e").textContent=msg;f.querySelector("input,textarea").focus()}
+function clrErr(){document.querySelectorAll(".fld.bad").forEach(f=>f.classList.remove("bad"))}
+function grab(ids){ids.forEach(i=>D[i]=$("#"+i).value.trim())}
+
+/* ---------- step 1: login ---------- */
+function login(){
+  app.innerHTML=stepper(1)+`<h2>Login or create account</h2><p class="sub">Please log in with your account to register as a seller.</p>
+  <button class="gbtn" id="g"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 010-9.4l-7.9-6.1a24 24 0 000 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+  <div class="or">or use email</div>
+  ${fld("lem","Email address",{attr:'type="email"'})}
+  <div id="cw" style="display:none">${fld("lcd","Code sent to your email",{attr:'inputmode="numeric"'})}</div>
+  <div class="er" id="er"></div><button class="btn" id="go" style="width:100%">Send code</button>`;
+  $("#g").onclick=()=>sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+  let sent=false;
+  $("#go").onclick=async()=>{const er=$("#er");er.textContent="";const em=$("#lem").value.trim();
+    if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent="Enter a valid email address";return}
+    const b=$("#go");b.disabled=true;
+    if(!sent){const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true}});b.disabled=false;
+      if(error){er.textContent=error.message;return}sent=true;$("#cw").style.display="block";b.textContent="Verify & continue"}
+    else{const {error}=await sb.auth.verifyOtp({email:em,token:$("#lcd").value.trim(),type:"email"});b.disabled=false;if(error){er.textContent=error.message;return}boot()}};
+}
+
+/* ---------- steps 2-4 ---------- */
+function s2(){app.innerHTML=stepper(2)+`<h2>Business details</h2><p class="sub">Tell us about your business. All fields are mandatory.</p>
+  ${fld("business_name","Business / shop name")}
+  <div class="row">${fld("contact_name","Contact person name")}${fld("phone","Mobile number",{attr:'inputmode="numeric" maxlength="10"'})}</div>
+  ${fld("email","Email address",{attr:'type="email"'})}
+  <div class="row">${fld("gstin","GSTIN",{attr:'maxlength="15" style="text-transform:uppercase"',hint:"15-character GST identification number"})}${fld("pan","PAN",{attr:'maxlength="10" style="text-transform:uppercase"',hint:"Example: ABCDE1234F"})}</div>
+  ${fld("business_address","Business address",{ta:1})}
+  <div class="bar"><span class="sp"></span><button class="btn b" id="nx">Save & continue</button></div>`;
+  $("#nx").onclick=()=>{clrErr();grab(["business_name","contact_name","phone","email","gstin","pan","business_address"]);D.gstin=D.gstin.toUpperCase();D.pan=D.pan.toUpperCase();
+    if(!D.business_name)return setErr("business_name","Enter your business name");
+    if(!D.contact_name)return setErr("contact_name","Enter the contact person's name");
+    if(!/^[6-9]\d{9}$/.test(D.phone))return setErr("phone","Enter a valid 10-digit mobile number");
+    if(!/^\S+@\S+\.\S+$/.test(D.email))return setErr("email","Enter a valid email address");
+    if(!D.gstin)return setErr("gstin","Enter your GSTIN");
+    if(!/^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/.test(D.gstin))return setErr("gstin","Enter a valid 15-character GSTIN");
+    if(!D.pan)return setErr("pan","Enter your PAN");
+    if(!/^[A-Z]{5}\d{4}[A-Z]$/.test(D.pan))return setErr("pan","Enter a valid PAN (e.g. ABCDE1234F)");
+    if(!D.business_address)return setErr("business_address","Enter your business address");
+    step=3;draw()}}
+
+function s3(){app.innerHTML=stepper(3)+`<h2>Pickup address</h2><p class="sub">The address from which we will collect your parcels.</p>
+  ${fld("pickup_address","Pickup address",{ta:1,hint:"House/shop number, street, area, city, state"})}
+  ${fld("pickup_pincode","Pickup pincode",{attr:'inputmode="numeric" maxlength="6"'})}
+  <div class="bar"><button class="btn w" id="bk">Back</button><span class="sp"></span><button class="btn b" id="nx">Save & continue</button></div>`;
+  $("#bk").onclick=()=>{grab(["pickup_address","pickup_pincode"]);step=2;draw()};
+  $("#nx").onclick=()=>{clrErr();grab(["pickup_address","pickup_pincode"]);
+    if(!D.pickup_address)return setErr("pickup_address","Enter your pickup address");
+    if(!/^\d{6}$/.test(D.pickup_pincode))return setErr("pickup_pincode","Enter a valid 6-digit pincode");
+    step=4;draw()}}
+
+function s4(){app.innerHTML=stepper(4)+`<h2>Bank details</h2><p class="sub">Your payouts will be sent to this account.</p>
+  ${fld("bank_holder","Account holder name")}
+  <div class="row">${fld("bank_account","Account number",{attr:'inputmode="numeric"'})}${fld("bank_account2","Re-enter account number",{attr:'inputmode="numeric"'})}</div>
+  ${fld("bank_ifsc","IFSC code",{attr:'maxlength="11" style="text-transform:uppercase"',hint:"Example: SBIN0001234"})}
+  <div class="bar"><button class="btn w" id="bk">Back</button><span class="sp"></span><button class="btn b" id="nx">Review details</button></div>`;
+  $("#bk").onclick=()=>{grab(["bank_holder","bank_account","bank_ifsc"]);step=3;draw()};
+  $("#nx").onclick=()=>{clrErr();grab(["bank_holder","bank_account","bank_account2","bank_ifsc"]);D.bank_ifsc=D.bank_ifsc.toUpperCase();
+    if(!D.bank_holder)return setErr("bank_holder","Enter the account holder's name");
+    if(!/^\d{9,18}$/.test(D.bank_account))return setErr("bank_account","Account number must be 9 to 18 digits");
+    if(D.bank_account!==D.bank_account2)return setErr("bank_account2","Account numbers do not match");
+    if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(D.bank_ifsc))return setErr("bank_ifsc","Enter a valid IFSC code");
+    step=5;draw()}}
+
+/* ---------- step 5: review ---------- */
+function s5(){
+  const sec=(t,n,rows)=>`<div class="rv"><h4>${t}<a data-e="${n}">Edit</a></h4><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b||"-")}</dd>`).join("")}</dl></div>`;
+  const mask=a=>a?"•".repeat(Math.max(0,a.length-4))+a.slice(-4):"-";
+  app.innerHTML=stepper(5)+`<h2>Review & submit</h2><p class="sub">Please check all details once before submitting.</p>
+  ${sec("Business",2,[["Business name",D.business_name],["Contact",D.contact_name],["Mobile",D.phone],["Email",D.email],["GSTIN",D.gstin],["PAN",D.pan],["Business address",D.business_address]])}
+  ${sec("Pickup",3,[["Address",D.pickup_address],["Pincode",D.pickup_pincode]])}
+  ${sec("Bank",4,[["Account holder",D.bank_holder],["Account number",mask(D.bank_account)],["IFSC",D.bank_ifsc]])}
+  <label class="chk"><input type="checkbox" id="ok"><span>I confirm that all the information provided is correct and I agree to the Velor4 seller terms.</span></label>
+  <div class="er" id="er"></div>
+  <div class="bar"><button class="btn w" id="bk">Back</button><span class="sp"></span><button class="btn" id="sub">Submit application</button></div>`;
+  document.querySelectorAll("[data-e]").forEach(a=>a.onclick=()=>{step=+a.dataset.e;draw()});
+  $("#bk").onclick=()=>{step=4;draw()};
+  $("#sub").onclick=async()=>{const er=$("#er");er.textContent="";if(!$("#ok").checked){er.textContent="Please tick the checkbox to continue";return}
+    const b=$("#sub");b.disabled=true;b.textContent="Submitting…";
+    const row={user_id:USER.id,business_name:D.business_name,contact_name:D.contact_name,phone:D.phone,email:D.email||null,gstin:D.gstin||null,pan:D.pan||null,
+      business_address:D.business_address||null,pickup_address:D.pickup_address,pickup_pincode:D.pickup_pincode,bank_holder:D.bank_holder,bank_account:D.bank_account,bank_ifsc:D.bank_ifsc};
+    const {error}=await sb.from("sellers").insert(row);
+    if(error){b.disabled=false;b.textContent="Submit application";
+      er.textContent=/duplicate|unique/i.test(error.message)?"An application already exists for this account.":"Could not submit: "+error.message;return}
+    boot()}}
+
+/* ---------- status ---------- */
+function statusView(s){
+  const m={pending:["⏳","o","Under review","We have received your application and are reviewing it. You will get access to the Seller Hub as soon as it is approved."],
+    approved:["🎉","g","Approved","Congratulations! Your seller account has been approved."],
+    rejected:["❌","r","Not approved","Your application was not approved. Please contact us for help."],
+    blocked:["⛔","r","Blocked","This seller account is blocked. Please contact us for help."]}[s.status]||[];
+  app.innerHTML=`<div class="st"><div class="ic">${m[0]}</div><h2>${esc(s.business_name)}</h2><p><span class="pill ${m[1]}">${m[2]}</span></p><p class="sub" style="max-width:380px;margin:10px auto 22px">${m[3]}</p>
+  ${s.status==="approved"?`<a href="/seller.html"><button class="btn b">Open Seller Hub</button></a> `:""}<a href="/"><button class="btn w">Back to store</button></a> <button class="btn w" id="out">Logout</button></div>`;
+  $("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+}
+
+function draw(){({1:login,2:s2,3:s3,4:s4,5:s5})[step]();window.scrollTo(0,0)}
+async function boot(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){step=1;return login()}
+  USER=session.user;
+  const {data,error}=await sb.from("sellers").select("*").eq("user_id",USER.id).maybeSingle();
+  if(error){app.innerHTML=`<p>Could not load: ${esc(error.message)}</p><p class="sub">If this says "relation sellers does not exist", run add-sellers-step1.sql in Supabase first.</p>`;return}
+  if(data){if(data.status==="approved")return location.replace("/seller.html");return statusView(data)}
+  if(!D.email)D.email=USER.email||"";
+  if(step<2)step=2;draw();
+}
+boot();
+</script></body></html>
