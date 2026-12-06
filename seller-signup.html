@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Become a Seller · Velor4</title><link rel="icon" href="icon-192.png">
+<style>
+:root{--b:#1A56DB;--bg:#f1f3f6;--c:#fff;--t:#212121;--m:#6b7280;--l:#e5e7eb;--g:#16a34a;--r:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:var(--bg);color:var(--t)}
+.top{height:56px;background:var(--b);color:#fff;display:flex;align-items:center;padding:0 20px;gap:16px}
+.top a{color:#fff;text-decoration:none;font-size:18px;font-weight:700}
+wrap,.wrap{display:block;max-width:760px;margin:24px auto;padding:0 14px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:8px;padding:18px;margin-bottom:16px}
+h1{font-size:20px;margin:0 0 6px}h2{font-size:15px;margin:18px 0 0;padding-top:12px;border-top:1px solid var(--l)}
+h2:first-of-type{border:0;padding-top:0;margin-top:6px}
+p.m{color:var(--m);margin:0 0 8px}
+label{display:block;font-size:12px;color:var(--m);margin:10px 0 4px}
+input,textarea{font:inherit;padding:9px 10px;border:1px solid #cbd5e1;border-radius:6px;width:100%}
+input.bad{border-color:var(--r)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--b);background:#fff;color:var(--b);border-radius:6px;padding:10px 16px}
+button.p{background:var(--b);color:#fff}button:disabled{opacity:.5}
+.er{color:var(--r);margin-top:10px;min-height:18px}
+.pill{padding:3px 10px;border-radius:99px;font-size:12px;background:#e5e7eb}
+.g{background:#dcfce7;color:#166534}.o{background:#fef3c7;color:#92400e}.r{background:#fee2e2;color:#991b1b}
+.login{max-width:380px;margin:0 auto}
+@media(max-width:600px){.f2{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><a href="/">VELOR4</a><span>Become a seller</span></div>
+<div class="wrap"><div id="app" class="card">Loading…</div></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const V=window.VELOR4,sb=supabase.createClient(V.SUPABASE_URL,V.SUPABASE_ANON_KEY);
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function login(){
+  app.innerHTML=`<div class="login"><h1>Seller account</h1><p class="m">Pehle login karein, phir seller form bharein.</p>
+  <button class="p" id="g" style="width:100%">Continue with Google</button>
+  <p class="m" style="text-align:center;margin:12px 0">ya email se</p>
+  <input id="em" type="email" placeholder="Email"><div id="cw" style="display:none"><label>Email par aaya code</label><input id="cd" inputmode="numeric" placeholder="Code"></div>
+  <button class="p" id="go" style="width:100%;margin-top:10px">Send code</button><div class="er" id="er"></div></div>`;
+  $("#g").onclick=()=>sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+  let sent=false;
+  $("#go").onclick=async()=>{const er=$("#er");er.textContent="";const em=$("#em").value.trim();if(!em){er.textContent="Email daalein";return}
+    if(!sent){const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true}});
+      if(error){er.textContent=error.message;return}sent=true;$("#cw").style.display="block";$("#go").textContent="Verify";}
+    else{const {error}=await sb.auth.verifyOtp({email:em,token:$("#cd").value.trim(),type:"email"});if(error){er.textContent=error.message;return}boot()}};
+}
+
+function statusView(s){
+  const map={pending:["o","Under review","Aapka application review mein hai. Approve hote hi aap products add kar paayenge."],
+    approved:["g","Approved","Badhai ho! Aapka seller account approve ho gaya hai."],
+    rejected:["r","Rejected","Aapka application reject hua hai. Madad ke liye hamse sampark karein."],
+    blocked:["r","Blocked","Yeh seller account block hai. Madad ke liye hamse sampark karein."]};
+  const m=map[s.status]||map.pending;
+  app.innerHTML=`<h1>${esc(s.business_name)}</h1><p><span class="pill ${m[0]}">${m[1]}</span></p><p>${m[2]}</p>
+  <p style="margin-top:16px">${s.status==="approved"?`<a href="/seller.html"><button class="p">Open Seller Hub</button></a> `:""}<a href="/"><button>Back to store</button></a> <button id="out">Logout</button></p>`;
+  $("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+}
+
+function form(user){
+  app.innerHTML=`<h1>Become a seller on Velor4</h1><p class="m">Form bharkar submit karein. Hum review karke approve karenge. * wale fields zaroori hain.</p>
+  <h2>Business</h2>
+  <label>Business / shop name *</label><input id="business_name">
+  <div class="f2"><div><label>Contact person *</label><input id="contact_name"></div><div><label>Phone (10 digit) *</label><input id="phone" inputmode="numeric" maxlength="10"></div></div>
+  <label>Email</label><input id="email" type="email" value="${esc(user.email||"")}">
+  <div class="f2"><div><label>GSTIN (agar hai)</label><input id="gstin" maxlength="15" style="text-transform:uppercase"></div><div><label>PAN (agar hai)</label><input id="pan" maxlength="10" style="text-transform:uppercase"></div></div>
+  <label>Business address</label><textarea id="business_address" rows="2"></textarea>
+  <h2>Pickup (jahan se parcel uthana hai)</h2>
+  <label>Pickup address *</label><textarea id="pickup_address" rows="2"></textarea>
+  <label>Pickup pincode *</label><input id="pickup_pincode" inputmode="numeric" maxlength="6">
+  <h2>Bank details (payout ke liye)</h2>
+  <label>Account holder name *</label><input id="bank_holder">
+  <div class="f2"><div><label>Account number *</label><input id="bank_account" inputmode="numeric"></div><div><label>IFSC *</label><input id="bank_ifsc" maxlength="11" style="text-transform:uppercase"></div></div>
+  <label style="display:flex;gap:8px;align-items:flex-start;margin-top:16px;color:var(--t)"><input type="checkbox" id="ok" style="width:auto;margin-top:2px"><span>Maine di gayi jaankari sahi bhari hai.</span></label>
+  <div class="er" id="er"></div>
+  <button class="p" id="sub">Submit application</button> <button id="out">Logout</button>`;
+  $("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+  $("#sub").onclick=async()=>{
+    const er=$("#er");er.textContent="";document.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));
+    const g=id=>$("#"+id).value.trim();
+    const d={business_name:g("business_name"),contact_name:g("contact_name"),phone:g("phone"),email:g("email")||null,
+      gstin:g("gstin").toUpperCase()||null,pan:g("pan").toUpperCase()||null,business_address:g("business_address")||null,
+      pickup_address:g("pickup_address"),pickup_pincode:g("pickup_pincode"),
+      bank_holder:g("bank_holder"),bank_account:g("bank_account"),bank_ifsc:g("bank_ifsc").toUpperCase()};
+    const rules=[
+      ["business_name",!d.business_name,"Business name daalein"],
+      ["contact_name",!d.contact_name,"Contact person daalein"],
+      ["phone",!/^[6-9]\d{9}$/.test(d.phone),"Sahi 10 digit phone daalein"],
+      ["gstin",d.gstin&&!/^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/.test(d.gstin),"GSTIN sahi nahi hai (15 characters)"],
+      ["pan",d.pan&&!/^[A-Z]{5}\d{4}[A-Z]$/.test(d.pan),"PAN sahi nahi hai (jaise ABCDE1234F)"],
+      ["pickup_address",!d.pickup_address,"Pickup address daalein"],
+      ["pickup_pincode",!/^\d{6}$/.test(d.pickup_pincode),"6 digit pincode daalein"],
+      ["bank_holder",!d.bank_holder,"Account holder name daalein"],
+      ["bank_account",!/^\d{9,18}$/.test(d.bank_account),"Account number 9-18 digit ka hona chahiye"],
+      ["bank_ifsc",!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(d.bank_ifsc),"IFSC sahi nahi hai (jaise SBIN0001234)"]];
+    for(const [id,bad,msg] of rules){if(bad){$("#"+id).classList.add("bad");$("#"+id).focus();er.textContent=msg;return}}
+    if(!$("#ok").checked){er.textContent="Checkbox tick karein";return}
+    const b=$("#sub");b.disabled=true;b.textContent="Submitting…";
+    const {error}=await sb.from("sellers").insert({...d,user_id:user.id});
+    if(error){b.disabled=false;b.textContent="Submit application";
+      er.textContent=/duplicate|unique/i.test(error.message)?"Is account se application pehle hi ho chuka hai.":"Submit nahi hua: "+error.message;return}
+    boot();
+  };
+}
+
+async function boot(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session)return login();
+  const {data,error}=await sb.from("sellers").select("*").eq("user_id",session.user.id).maybeSingle();
+  if(error){app.innerHTML=`<p>Load nahi hua: ${esc(error.message)}</p><p class="m">Agar yeh "relation sellers does not exist" hai, toh Supabase mein add-sellers-step1.sql run karein.</p>`;return}
+  data?statusView(data):form(session.user);
+}
+boot();
+</script></body></html>
